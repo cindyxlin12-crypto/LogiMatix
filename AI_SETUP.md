@@ -16,17 +16,11 @@ Do not paste the key into chat, `index.html`, or `script.js`.
 
 ## 2. Add the key locally
 
-From this project directory, run:
-
-```sh
-cp .env.example .env
-```
-
-Open `.env` and replace `your_api_key_here`:
+Create a file named `.env` in the project directory and add:
 
 ```text
 OPENAI_API_KEY=your-real-key-here
-OPENAI_MODEL=gpt-6-luna
+OPENAI_MODEL=gpt-6.1-sol
 PORT=8000
 ```
 
