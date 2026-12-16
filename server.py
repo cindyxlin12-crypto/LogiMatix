@@ -1,4 +1,4 @@
-"""Local web server and secure OpenAI proxy for Mistake Tracker."""
+"""Local web server and OpenAI API proxy for LogiMatix."""
 
 from __future__ import annotations
 
@@ -250,8 +250,8 @@ def is_rate_limited(client_address: str) -> bool:
         return False
 
 
-class MistakeTrackerHandler(SimpleHTTPRequestHandler):
-    server_version = "MistakeTracker/1.0"
+class LogiMatixHandler(SimpleHTTPRequestHandler):
+    server_version = "LogiMatix/1.0"
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -328,13 +328,13 @@ class MistakeTrackerHandler(SimpleHTTPRequestHandler):
 def main() -> None:
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8000"))
-    server = ThreadingHTTPServer((host, port), MistakeTrackerHandler)
-    print(f"Mistake Tracker is running at http://{host}:{port}")
+    server = ThreadingHTTPServer((host, port), LogiMatixHandler)
+    print(f"LogiMatix is running at http://{host}:{port}")
     print("Press Control-C to stop the server.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nStopping Mistake Tracker.")
+        print("\nStopping LogiMatix.")
     finally:
         server.server_close()
 

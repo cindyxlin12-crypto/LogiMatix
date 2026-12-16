@@ -2075,6 +2075,17 @@ h2 {
   line-height: 1.5;
 }
 
+.practice-generator-disclosure {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid #ead9a6;
+  border-radius: 9px;
+  background: #fff8e6;
+  color: #664e16;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 .practice-generator-controls {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(120px, 0.65fr);

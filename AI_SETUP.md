@@ -19,10 +19,12 @@ Do not paste the key into chat, `index.html`, or `script.js`.
 Create a file named `.env` in the project directory and add:
 
 ```text
-OPENAI_API_KEY=your-real-key-here
-OPENAI_MODEL=gpt-6.1-sol
+OPENAI_API_KEY=your_api_key_here
+OPENAI_MODEL=gpt-6-luna
 PORT=8000
 ```
+
+Replace `your_api_key_here` with your project API key before generating questions.
 
 `.env` is excluded by `.gitignore`, so it will not be committed.
 

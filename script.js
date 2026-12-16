@@ -1501,7 +1501,7 @@ async function renderPracticeSet() {
     pendingGeneratedQuestions = [];
     generatePracticeButton.textContent = "Creating questions…";
     practiceGeneratorStatus.textContent =
-        "Securely sending the relevant " + topic + " learning context…";
+        "Sending the relevant " + topic + " learning context to OpenAI…";
 
     clearTypesetMath([generatedPractice]);
     generatedPractice.textContent = "";
