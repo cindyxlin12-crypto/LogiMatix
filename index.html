@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" sizes="any"
+    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTczYTllIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTU4IDM4LjVjLTIuNiAxMi4xLTEzLjEgMjAuOS0yNS44IDIwLjlDMTcgNTkuNCA0LjUgNDcuMiA0LjUgMzIuMSA0LjUgMTguNCAxNC4zIDcgMjcuOSA1YzkuOC0xLjQgMTkuNCAyLjggMjUuNCAxMC44IiBzdHJva2Utd2lkdGg9IjgiLz4KICAgIDxwYXRoIGQ9Im00MS44IDE0LjggMTIuOSAyLjlMNTYuOCA1IiBzdHJva2Utd2lkdGg9IjgiLz4KICAgIDxwYXRoIGQ9Ik0yNi41IDI2LjNjMy40IDMuMSA4LjUgOS4xIDExLjYgMTJNMzguMSAyNi4yYy0zLjIgMy45LTguMyA5LjItMTEuNSAxMi4zIiBzdHJva2Utd2lkdGg9IjYuNSIvPgogIDwvZz4KPC9zdmc+Cg==">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      startup: {
+        typeset: false
+      },
+      tex: {
+        inlineMath: [["$", "$"]],
+        displayMath: [["$$", "$$"]],
+        processEnvironments: false,
+        processRefs: false
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+  <script defer src="script.js"></script>
+  <title>LogiMatix</title>
+</head>
+
+<body>
+  <aside id="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-logo" aria-hidden="true">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M58 38.5c-2.6 12.1-13.1 20.9-25.8 20.9C17 59.4 4.5 47.2 4.5 32.1 4.5 18.4 14.3 7 27.9 5c9.8-1.4 19.4 2.8 25.4 10.8" stroke-width="8"/>
+            <path d="m41.8 14.8 12.9 2.9L56.8 5" stroke-width="8"/>
+            <path d="M26.5 26.3c3.4 3.1 8.5 9.1 11.6 12M38.1 26.2c-3.2 3.9-8.3 9.2-11.5 12.3" stroke-width="6.5"/>
+          </g>
+        </svg>
+      </span>
+      <div class="sidebar-brand-text">
+        <strong>LogiMatix</strong>
+        <span>Math learning journal</span>
+      </div>
+      <button type="button" id="sidebar-toggle" class="sidebar-toggle"
+        aria-label="Collapse sidebar" aria-expanded="true">&lsaquo;</button>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <div class="sidebar-group">
+        <p class="sidebar-group-title">Workspace</p>
+        <button type="button" class="nav-button is-active" data-view="home-view"
+          data-tooltip="Dashboard" aria-label="Dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button type="button" id="review-nav-button" class="nav-button" data-view="review-view"
+          data-tooltip="Review" aria-label="Review, 0 remaining">
+          <span class="nav-icon" aria-hidden="true">✓</span>
+          <span class="nav-label">Review</span>
+          <span id="review-nav-count" class="nav-badge" aria-hidden="true">0</span>
+        </button>
+      </div>
+
+      <div class="sidebar-group">
+        <p class="sidebar-group-title">Insights</p>
+        <button type="button" class="nav-button" data-view="analytics-view"
+          data-tooltip="Analytics" aria-label="Analytics">
+          <span class="nav-icon" aria-hidden="true">↗</span>
+          <span class="nav-label">Analytics</span>
+        </button>
+      </div>
+
+      <div class="sidebar-group sidebar-settings-group">
+        <p class="sidebar-group-title">Preferences</p>
+        <button type="button" class="nav-button" data-view="settings-view"
+          data-tooltip="Settings" aria-label="Settings">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+  <section id="home-view">
+    <header class="dashboard-header">
+      <div class="dashboard-heading">
+        <div class="dashboard-wordmark">
+          <svg class="dashboard-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M58 38.5c-2.6 12.1-13.1 20.9-25.8 20.9C17 59.4 4.5 47.2 4.5 32.1 4.5 18.4 14.3 7 27.9 5c9.8-1.4 19.4 2.8 25.4 10.8" stroke-width="8"/>
+              <path d="m41.8 14.8 12.9 2.9L56.8 5" stroke-width="8"/>
+              <path d="M26.5 26.3c3.4 3.1 8.5 9.1 11.6 12M38.1 26.2c-3.2 3.9-8.3 9.2-11.5 12.3" stroke-width="6.5"/>
+            </g>
+          </svg>
+          <h1>LogiMatix</h1>
+        </div>
+        <p>Log mistakes. Find patterns. Practice smarter.</p>
+      </div>
+    </header>
+
+    <div class="list-heading">
+      <div class="list-heading-copy">
+        <h2>Your Past Problems</h2>
+        <p>Find, organize, and revisit the problems in your journal.</p>
+      </div>
+      <button type="button" id="open-record-dialog" class="record-problem-button"
+        aria-haspopup="dialog" aria-controls="record-dialog">
+        <span class="record-button-icon" aria-hidden="true">+</span>
+        <span>
+          <strong>Record a Problem</strong>
+          <small>Add a new mistake to your journal</small>
+        </span>
+      </button>
+      <div class="list-actions">
+        <button type="button" id="color-filter-button" class="filter-button"
+          aria-haspopup="dialog" aria-controls="color-filter-dialog">
+          Color cards by: <span id="color-by-label">Mistake type</span>
+        </button>
+        <button type="button" id="export-csv-button" class="export-button">
+          Download spreadsheet
+        </button>
+        <button type="button" id="toggle-dashboard-filters" class="filter-toggle-button"
+          aria-haspopup="dialog" aria-expanded="false" aria-controls="dashboard-filters">
+          <span>Filter</span>
+          <span class="filter-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <section class="dashboard-search-section" aria-labelledby="dashboard-search-title">
+      <div class="dashboard-tool-heading visually-hidden">
+        <p class="dashboard-tool-label">Search</p>
+        <h3 id="dashboard-search-title">Find a saved problem</h3>
+        <p>Search by problem text, topic, or mathematical symbol.</p>
+      </div>
+
+      <form id="problem-search-form" class="dashboard-search" role="search">
+        <label class="visually-hidden" for="problem-search">Search saved problems</label>
+        <div class="dashboard-search-controls">
+          <div class="dashboard-search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input type="search" id="problem-search"
+              placeholder="Search problems, topics, or math symbols…"
+              aria-controls="mistake-list" autocomplete="off" spellcheck="false">
+            <button type="button" id="clear-problem-search" class="search-clear-button" hidden>
+              Clear
+            </button>
+          </div>
+          <button type="submit" class="search-submit-button">Search</button>
+        </div>
+        <p id="search-results-status" class="search-results-status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <dialog id="dashboard-filters" class="dashboard-filters"
+      aria-labelledby="problem-filters-title" aria-describedby="problem-filters-description">
+      <div class="dialog-header filter-dialog-header">
+        <div class="filter-section-heading">
+          <p class="dashboard-tool-label">Filter and sort</p>
+          <h2 id="problem-filters-title">Filter your cards</h2>
+          <p id="problem-filters-description">Narrow your saved problems by category or review progress.</p>
+        </div>
+        <button type="button" id="close-dashboard-filters" class="dialog-close"
+          aria-label="Close filters">&times;</button>
+      </div>
+
+      <div class="filter-controls">
+        <label class="filter-select" for="mistake-type-filter">
+          <span>Mistake type</span>
+          <select id="mistake-type-filter">
+            <option value="all">All mistake types</option>
+          </select>
+        </label>
+
+        <label class="filter-select" for="topic-filter">
+          <span>Topic</span>
+          <select id="topic-filter">
+            <option value="all">All topics</option>
+          </select>
+        </label>
+
+        <label class="filter-select" for="review-status-filter">
+          <span>Review status</span>
+          <select id="review-status-filter">
+            <option value="all">All review statuses</option>
+            <option value="unreviewed">Needs review</option>
+            <option value="reviewed">Reviewed</option>
+          </select>
+        </label>
+
+        <label class="filter-select" for="sort-order">
+          <span>Sort cards</span>
+          <select id="sort-order">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="unreviewed">Unreviewed first</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="dialog-actions filter-dialog-actions">
+        <button type="button" id="reset-filters" class="reset-filters-button">
+          Reset filters
+        </button>
+        <button type="button" id="close-dashboard-filters-done" class="dialog-done-button">
+          Done
+        </button>
+      </div>
+    </dialog>
+
+    <ul id="mistake-list"></ul>
+
+    <dialog id="color-filter-dialog" aria-labelledby="color-filter-title"
+      aria-describedby="color-filter-description">
+      <div class="dialog-header">
+        <div>
+          <p class="dashboard-tool-label">Card appearance</p>
+          <h2 id="color-filter-title">Card colors</h2>
+          <p id="color-filter-description">Choose how your saved problems are color-coded.</p>
+        </div>
+        <button type="button" id="close-color-filter" class="dialog-close"
+          aria-label="Close color filter">&times;</button>
+      </div>
+
+      <label class="dialog-field" for="color-by">
+        <span>Color cards by</span>
+        <select id="color-by">
+          <option value="topic">Topic</option>
+          <option value="mistakeType">Mistake type</option>
+        </select>
+      </label>
+
+      <div id="topic-color-panel" class="color-panel">
+        <h3>Topic colors</h3>
+        <form id="add-topic-option-form" class="option-adder">
+          <label for="new-topic-name">Add a topic</label>
+          <div class="option-adder-controls">
+            <input type="text" id="new-topic-name" placeholder="Number theory" required>
+            <input type="color" id="new-topic-color" value="#cce0ff" aria-label="New topic color">
+            <button type="submit">Add</button>
+          </div>
+        </form>
+        <div id="topic-color-settings" class="color-settings"></div>
+      </div>
+
+      <div id="mistake-type-color-panel" class="color-panel">
+        <h3>Mistake type colors</h3>
+        <form id="add-mistake-type-option-form" class="option-adder">
+          <label for="new-mistake-type-name">Add a mistake type</label>
+          <div class="option-adder-controls">
+            <input type="text" id="new-mistake-type-name" placeholder="Forgot a formula" required>
+            <input type="color" id="new-mistake-type-color" value="#fbe4e6"
+              aria-label="New mistake type color">
+            <button type="submit">Add</button>
+          </div>
+        </form>
+        <div id="mistake-type-color-settings" class="color-settings"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="close-color-filter-done" class="dialog-done-button">
+          Done
+        </button>
+      </div>
+    </dialog>
+  </section>
+
+  <section id="review-view" hidden>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Focused practice</p>
+        <h1>Review Mistakes</h1>
+        <p>Revisit one problem at a time before revealing the solution.</p>
+      </div>
+    </header>
+
+    <div class="review-overview">
+      <section class="review-set-panel" aria-labelledby="review-set-title">
+        <div>
+          <p class="eyebrow">Review set</p>
+          <h2 id="review-set-title">Choose your cards</h2>
+        </div>
+        <div class="review-set-controls">
+          <label class="review-set-control" for="review-topic-select">
+            <span>Topic</span>
+            <select id="review-topic-select">
+              <option value="all">All topics</option>
+            </select>
+          </label>
+          <label class="review-set-control" for="review-mistake-type-select">
+            <span>Mistake type</span>
+            <select id="review-mistake-type-select">
+              <option value="all">All mistake types</option>
+            </select>
+          </label>
+        </div>
+        <p id="review-set-summary" class="review-set-summary" aria-live="polite"></p>
+      </section>
+
+      <div class="review-stats" aria-label="Review progress">
+        <article>
+          <span id="review-remaining-count">0</span>
+          <p>In this set</p>
+        </article>
+        <article>
+          <span id="review-completed-count">0</span>
+          <p>Reviewed</p>
+        </article>
+        <article>
+          <span id="review-total-count">0</span>
+          <p>Total cards</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="review-layout">
+      <aside class="practice-generator" aria-labelledby="practice-generator-title">
+        <div class="practice-generator-header">
+          <div>
+            <p class="eyebrow">Personalized practice</p>
+            <h2 id="practice-generator-title">Generate similar questions</h2>
+          </div>
+          <span class="demo-badge">AI generated</span>
+        </div>
+
+        <p class="practice-generator-intro">
+          Build a short practice set from the mistake currently open in Review.
+        </p>
+
+        <div class="practice-generator-controls">
+          <label class="practice-topic-control" for="practice-topic-select">
+            <span>Practice topic</span>
+            <select id="practice-topic-select">
+              <option value="">Use the current card’s topic</option>
+            </select>
+          </label>
+
+          <label for="practice-difficulty">
+            <span>Difficulty</span>
+            <select id="practice-difficulty">
+              <option value="easier">A little easier</option>
+              <option value="similar" selected>About the same</option>
+              <option value="harder">A little harder</option>
+            </select>
+          </label>
+
+          <label for="practice-question-count">
+            <span>Questions</span>
+            <select id="practice-question-count">
+              <option value="2">2 questions</option>
+              <option value="3" selected>3 questions</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="button" id="generate-practice-button" class="generate-practice-button">
+          <span aria-hidden="true">✦</span>
+          Generate practice set
+        </button>
+
+        <p id="practice-generator-status" class="practice-generator-status" aria-live="polite"></p>
+        <div id="generated-practice" class="generated-practice"></div>
+        <div class="practice-generator-footer">
+          <button type="button" id="confirm-practice-button" class="confirm-practice-button" hidden>
+            Confirm questions
+          </button>
+        </div>
+      </aside>
+
+      <div id="review-workspace" class="review-workspace" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <dialog id="record-dialog" aria-labelledby="record-view-title"
+    aria-describedby="record-dialog-description">
+    <div class="record-dialog-header">
+      <div>
+        <p class="eyebrow">Mistake journal</p>
+        <h1 id="record-view-title">Record a Problem</h1>
+        <p id="record-dialog-description">Turn a missed problem into a lesson you remember.</p>
+      </div>
+      <button type="button" id="close-record-dialog" class="dialog-close"
+        aria-label="Close record problem form">&times;</button>
+    </div>
+
+    <form id="mistake-form">
+      <h2 class="form-section-title">Review the attempt</h2>
+      <p class="math-input-hint">
+        Only text wrapped in dollar signs is formatted as LaTeX. Use
+        <code>$x^2 + 3x = 4$</code> within a sentence or <code>$$\frac{1}{2}$$</code>
+        on its own line. Everything outside the dollar signs stays as normal text.
+      </p>
+
+      <label for="problem">Math problem</label>
+      <textarea id="problem" name="problem" rows="4" required></textarea>
+      <div id="problem-math-preview" class="math-preview" hidden>
+        <span class="math-preview-label">Formatted preview</span>
+        <div class="math-preview-output" aria-live="polite"></div>
+      </div>
+
+      <label for="my-answer">My answer</label>
+      <textarea id="my-answer" name="my-answer" rows="4" required></textarea>
+      <div id="my-answer-math-preview" class="math-preview" hidden>
+        <span class="math-preview-label">Formatted preview</span>
+        <div class="math-preview-output" aria-live="polite"></div>
+      </div>
+
+      <label for="correct-solution">Correct solution</label>
+      <textarea id="correct-solution" name="correct-solution" rows="4" required></textarea>
+      <div id="correct-solution-math-preview" class="math-preview" hidden>
+        <span class="math-preview-label">Formatted preview</span>
+        <div class="math-preview-output" aria-live="polite"></div>
+      </div>
+
+      <label for="Reflection">What went wrong?</label>
+      <textarea id="Reflection" name="Reflection" rows="3" required></textarea>
+
+      <h2 class="form-section-title">Categorize the mistake</h2>
+
+      <label for="mistake-type">Mistake type</label>
+      <select id="mistake-type" name="mistake-type" required>
+        <option value="" disabled selected>Choose a mistake type</option>
+      </select>
+
+      <div class="topic-editor">
+        <div>
+          <label for="topic">Math topic</label>
+          <input type="text" id="topic" name="topic" list="topic-options"
+            placeholder="Choose or create a topic" autocomplete="off" required>
+          <datalist id="topic-options"></datalist>
+        </div>
+
+        <div>
+          <label for="topic-color">Topic color</label>
+          <input type="color" id="topic-color" name="topic-color" value="#cce0ff">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="cancel-edit-button" hidden>Cancel edit</button>
+        <button type="submit" id="submit-mistake-button">Add mistake</button>
+      </div>
+    </form>
+
+  </dialog>
+
+  <section id="analytics-view" hidden>
+    <header class="analytics-header">
+      <div>
+        <p class="eyebrow">Analytics</p>
+        <h1>Your Learning Patterns</h1>
+        <p>See where your mistakes happen and what to review next.</p>
+      </div>
+      <p class="analytics-total">
+        <span>Total recorded</span>
+        <strong id="total-mistakes">0</strong>
+        <span>mistakes</span>
+      </p>
+    </header>
+
+    <section id="bar-graph">
+      <h2>Mistakes by topic</h2>
+      <div class="topic-chart-layout" role="region"
+        aria-label="Bar chart showing the number of mistakes in each topic">
+        <span class="chart-y-axis-title" aria-hidden="true">Mistakes</span>
+        <div id="topic-y-axis" class="chart-y-axis" aria-hidden="true"></div>
+        <div id="topic-bars"></div>
+        <span class="chart-x-axis-title" aria-hidden="true">Topics</span>
+      </div>
+    </section>
+
+    <div class="analytics-side-column">
+      <section id="pie-chart">
+        <h2>Mistakes by type</h2>
+        <div id="type-pie"></div>
+        <div id="type-breakdown"></div>
+      </section>
+
+      <section id="next-review">
+        <h2>Your Learning Summary</h2>
+        <p id="review-suggestion"></p>
+        <p id="review-progress"></p>
+        <p id="frequent-mistakes">Frequent Mistakes</p>
+        <p id="last-entry-date">Last Entry Date</p>
+        <button type="button" id="start-review-button">Start review</button>
+      </section>
+    </div>
+
+    <section id="activity-section">
+      <div class="activity-heading">
+        <div>
+          <h2>Your Logging Activity</h2>
+          <p id="problems-recorded">Daily activity shows the last 14 days; weekly activity shows the last 12 weeks.</p>
+        </div>
+        <label id="view-label" class="activity-view-control" for="view-type">
+          <span>View</span>
+          <select id="view-type">
+            <option value="daily-view">Daily</option>
+            <option value="weekly-view">Weekly</option>
+          </select>
+        </label>
+      </div>
+      <div id="activity-grid" class="activity-grid"></div>
+      <p id="activity-summary" aria-live="polite">Activity Summary</p>
+    </section>
+
+  </section>
+
+  <section id="settings-view" hidden>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Preferences</p>
+        <h1>Settings</h1>
+        <p>Adjust how the tracker looks and manage your saved study data.</p>
+      </div>
+    </header>
+
+    <div class="settings-grid">
+      <section class="settings-card">
+        <div class="settings-card-heading">
+          <h2>Appearance</h2>
+          <p>Personalize the workspace without changing your records.</p>
+        </div>
+
+        <label class="settings-row" for="settings-color-by">
+          <span>
+            <strong>Card colors</strong>
+            <small>Choose how mistake cards are grouped visually.</small>
+          </span>
+          <select id="settings-color-by">
+            <option value="mistakeType">Mistake type</option>
+            <option value="topic">Topic</option>
+          </select>
+        </label>
+
+        <label class="settings-row" for="settings-sidebar-collapsed">
+          <span>
+            <strong>Compact sidebar</strong>
+            <small>Keep navigation collapsed to create more workspace.</small>
+          </span>
+          <input type="checkbox" id="settings-sidebar-collapsed">
+        </label>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-card-heading">
+          <h2>Study data</h2>
+          <p id="settings-data-summary">No problems saved yet.</p>
+        </div>
+
+        <div class="settings-actions">
+          <button type="button" id="settings-export-button" class="secondary-button">
+            Download spreadsheet
+          </button>
+          <button type="button" id="settings-reset-reviews-button" class="secondary-button">
+            Reset review progress
+          </button>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+</body>
+
+</html>
